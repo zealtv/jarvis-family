@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Family tree · Jarvis Genealogy</title>
+  <!-- This page sits at the site's root, beside index.html. It expects, relative to the root:
+       assets/style.css (the site's stylesheet), tree.css and tree.js beside this page (where
+       build-site copies them) and assets/tree-data.js (window.FAMILY_TREE, written by build-site). -->
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="tree.css">
+</head>
+<body>
+  <header class="site">
+    <div class="name"><a href="index.html"><img src="img/jarvis/thumb/jarvis-coat-of-arms-logo.jpg" alt="" width="44" height="44">Jarvis Genealogy</a></div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="people/index.html">People</a></li>
+        <li><a href="index.html#families" aria-current="page">Families</a></li>
+        <li><a href="photos/index.html">Photos</a></li>
+        <li><a href="stories/index.html">Stories</a></li>
+      </ul>
+    </nav>
+  </header>
+<main id="main">
+  <div class="wrap wide tree-page">
+    <p class="crumbs"><a href="index.html#families">Families</a> › Family tree</p>
+    <h1>Family tree</h1>
+
+    <!-- Shown until tree.js has drawn the tree: with scripts off, or if a file is missing, it stays. -->
+    <div id="tree-fallback">
+      <p>This page draws all the families as one tree you can move around, and it needs scripts to do that. If no tree appears below, the same people are in the list trees, one for each family:</p>
+      <ul class="onpage tree-plain">
+        <li><a href="families/jarvis/tree.html">Jarvis family tree</a></li>
+        <li><a href="families/scott/tree.html">Scott family tree</a></li>
+        <li><a href="families/quintrell/tree.html">Quintrell family tree</a></li>
+        <li><a href="families/sanderson/tree.html">Sanderson family tree</a></li>
+        <li><a href="families/spurling/tree.html">Spurling family tree</a></li>
+      </ul>
+    </div>
+
+    <div id="tree-app" hidden>
+      <p class="tree-help">Press anyone to put them at the centre, in the dark box. Their parents are above and their children below.</p>
+
+      <div class="tree-top">
+        <form class="find tree-find" id="tree-find" role="search">
+          <label for="tree-q">Find a person in the tree</label>
+          <div class="find-row">
+            <input type="search" id="tree-q" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="tree-count">
+          </div>
+          <p class="hint" id="tree-count" role="status">Type part of a name, or a year.</p>
+          <ul class="thits" id="tree-hits" hidden></ul>
+        </form>
+        <section class="box facts tree-join" id="tree-join" aria-labelledby="tree-join-h" hidden></section>
+      </div>
+
+      <div class="tree-bar" id="tree-bar" hidden>
+        <button type="button" id="tree-back" hidden></button>
+        <button type="button" id="tree-start" hidden>Start again</button>
+        <button type="button" id="tree-tofind" hidden>Find a person</button>
+      </div>
+
+      <section class="box facts tree-rel" id="tree-rel" aria-labelledby="tree-rel-h" tabindex="-1" hidden></section>
+
+      <p class="vh" id="tree-live" role="status"></p>
+      <div id="tree-stage"></div>
+
+      <p class="tree-plain-link">The same people as plain lists:
+        <a href="families/jarvis/tree.html">Jarvis</a> ·
+        <a href="families/scott/tree.html">Scott</a> ·
+        <a href="families/quintrell/tree.html">Quintrell</a> ·
+        <a href="families/sanderson/tree.html">Sanderson</a> ·
+        <a href="families/spurling/tree.html">Spurling</a></p>
+    </div>
+  </div>
+</main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Jarvis Genealogy. The pages were written by Lynn Jarvis; this site is built from them and changes none of their words.</p>
+      <p><a href="index.html">Home</a> · <a href="people/index.html">People</a> · <a href="index.html#families">Families</a> · <a href="photos/index.html">Photos</a> · <a href="stories/index.html">Stories</a></p>
+    </div>
+  </footer>
+<script src="assets/tree-data.js"></script>
+<script src="tree.js"></script>
+</body>
+</html>

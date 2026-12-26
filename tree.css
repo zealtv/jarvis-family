@@ -1,0 +1,205 @@
+/* Family tree explorer (tree.html). Sits on the site stylesheet, assets/style.css, and uses its
+   colours, type sizes, 44 px pressing size and focus ring. Phone first: everything hangs off a rail
+   down the left. From 60em the centre spreads out: partner beside, children in rows.
+   The lines are drawn by tree.js from where the cards are, so this file only places cards. */
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.tree-page h1 { margin-bottom: 0.25rem; }
+/* The tree itself may run wider than the rest of the site (80rem against 68rem); everything else keeps the site's width. */
+.wrap.tree-page { max-width: 80rem; }
+.tree-page > *, #tree-app > * { max-width: 66rem; margin-left: auto; margin-right: auto; }
+#tree-app, #tree-app > #tree-stage { max-width: none; }
+.tree-help { margin: 0.5rem 0 0; }
+.tree-bar[hidden] { display: none; }
+.tree-plain { margin-bottom: 1rem; }
+.tree-plain-link { margin: 2.5rem 0 0; font-size: 1rem; }
+.tree-plain-link a { display: inline-block; padding: 0.7rem 0.15rem; }
+
+/* Find a person */
+.tree-find { margin: 1rem 0 0; }
+.thits { list-style: none; margin: 0.5rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.thits li { border-bottom: 1px solid var(--line); }
+.box .thits { border-color: #9a9a9a; }
+.box .thits li { border-color: #9a9a9a; background: #fff; }
+
+/* Back, start again, find: stays at the top of the screen while the tree scrolls */
+.tree-bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; padding: 0.45rem 0; background: var(--page); border-bottom: 1px solid var(--line); }
+.tree-bar button, .tfams button, .tree-rel .tact button { min-height: 2.75rem; padding: 0.2rem 0.8rem; background: #fff; color: var(--navy); font-size: 1rem; }
+.tree-bar button:hover, .tfams button:hover, .tree-rel .tact button:hover { background: var(--band); }
+#tree-back { flex: 1 1 11rem; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tree-back .tb2 { font-weight: 400; }
+
+/* The two boxes above the tree */
+.tree-join, .tree-rel { margin: 1rem 0 0; }
+.tree-join h2, .tree-rel h2 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+.tree-join p { margin-bottom: 0.6rem; }
+.tfams { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
+.tree-rel .tact { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; }
+.tree-rel .tsay { font-size: 1.15rem; }
+.tree-rel .hint { margin-bottom: 0.35rem; }
+.tline-top { margin: 1rem 0 0; }
+
+/* A person */
+.tlist { list-style: none; margin: 0; padding: 0; }
+.tn { min-width: 0; }
+.tcard { position: relative; z-index: 1; display: flex; flex-direction: column; background: #fff; border: 2px solid var(--navy); border-radius: 0.4rem; }
+.tcard:focus-within { z-index: 3; }
+.tgo { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 3.25rem; padding: 0.45rem 0.6rem; border: 0; border-radius: 0.25rem; background: transparent; color: var(--ink); font-weight: 400; line-height: 1.3; text-align: left; }
+.tgo:hover { background: var(--band); }
+.tgo img { flex: none; width: 2.75rem; height: 2.75rem; object-fit: cover; object-position: 50% 20%; border: 1px solid var(--ink); }
+/* The "has a page" icon, in the photo's place when there is a page and no photo. It keeps the photo's width so names line up. */
+.tgo img.tic { height: 1.75rem; padding: 0 0.5rem; border: 0; object-fit: contain; object-position: 50% 50%; }
+.tw { flex: 1; min-width: 0; }
+.tgo .n, .tghost .n { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.tgo .n { color: var(--link); text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.15em; }
+.tgo .y, .tghost .y { display: block; font-size: 1rem; color: var(--soft); }
+.tghost { justify-content: center; min-height: 3.25rem; padding: 0.45rem 0.6rem; border-style: dashed; border-color: var(--soft); line-height: 1.3; }
+
+/* Open or close a branch: a strip along the top of a card for parents, along the bottom for children */
+.ttog { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 2.75rem; padding: 0.2rem 0.6rem; border: 0; background: var(--band); color: var(--navy); font-size: 1rem; font-weight: 400; }
+.ttog:hover { background: #dfe8f6; }
+.ttog.up { border-bottom: 1px solid var(--line); border-radius: 0.25rem 0.25rem 0 0; }
+.ttog.down { border-top: 1px solid var(--line); border-radius: 0 0 0.25rem 0.25rem; }
+.tarrow { width: 0.55rem; height: 0.55rem; border-right: 0.17rem solid; border-bottom: 0.17rem solid; transform: translateY(-0.12rem) rotate(45deg); }
+.ttog.up .tarrow, .ttog.down[aria-expanded="true"] .tarrow { transform: translateY(0.15rem) rotate(-135deg); }
+.ttog.up[aria-expanded="true"] .tarrow { transform: translateY(-0.12rem) rotate(45deg); }
+
+/* The person at the centre */
+.tfocus { position: relative; z-index: 2; padding: 0.8rem 0.9rem; background: var(--navy); color: #fff; border: 2px solid var(--navy); border-radius: 0.5rem; }
+.twho { display: flex; align-items: center; gap: 0.8rem; }
+.tfocus img { flex: none; width: 4.5rem; height: 4.5rem; object-fit: cover; object-position: 50% 20%; border: 2px solid #fff; }
+.tfocus .n { margin: 0; color: #fff; font-size: 1.35rem; overflow-wrap: anywhere; }
+.tfocus .y { margin: 0.15rem 0 0; font-size: 1.1rem; }
+.tfocus .tact { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0; }
+.tfocus .tact a, .tfocus .tact button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.8rem; border: 2px solid #fff; border-radius: 0.3rem; background: transparent; color: #fff; font-size: 1rem; font-weight: 700; line-height: 1.3; text-align: left; }
+.tfocus .tact a:hover, .tfocus .tact button:hover { background: #1d4380; }
+.tfocus .tact img.tic { width: 1.5rem; height: 1.5rem; margin-right: 0.5rem; border: 0; }
+.tfocus :focus-visible { outline-color: #fff; }
+
+/* The tree. Lines sit under the cards. */
+#tree-stage { --tree-wide: 0; position: relative; isolation: isolate; margin-top: 1.25rem; }
+.tsvg { position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.tline { fill: none; stroke: var(--navy); stroke-width: 2; }
+.tline.wed { stroke-width: 7; }
+.tline.wed-in { stroke: #fff; stroke-width: 3; }
+.ttag { font-size: 1rem; font-weight: 700; fill: var(--navy); }
+.ttag-back { fill: #fff; }
+.tlabel { margin: 0 0 0.35rem; font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--navy); }
+.tnote, .tnone { font-size: 1rem; color: var(--soft); }
+.tnote { margin: 0; padding: 0.3rem 0; }
+.tghosts { margin: 0.75rem 0 0 1.5rem; }
+.tnone { margin: 1rem 0 0; }
+.tmissing { margin: 0 0 1rem; padding: 0.5rem 0.75rem; border-left: 0.3rem solid var(--focus); }
+
+/* Parents above a person. Stacked on a rail by default; side by side where there is room (below). */
+.anode, .tmid { container-type: inline-size; }
+.tpar { margin-bottom: 0.5rem; }
+.tpgroup + .tpgroup { margin-top: 0.75rem; }
+.tpgroup > .tlabel { margin-left: 1.5rem; }
+.tcouple { display: flex; flex-direction: column; gap: 0.5rem; margin-left: 1.5rem; }
+.tcouple > .tn > .tcard { max-width: 22rem; }
+@container (min-width: 27rem) {
+  .tpar { display: flex; justify-content: center; align-items: flex-end; gap: 2rem; margin-bottom: 1.75rem; }
+  .tpgroup { flex: 1 1 auto; min-width: 0; }
+  .tpgroup + .tpgroup { margin-top: 0; }
+  .tpgroup > .tlabel { margin-left: 0; text-align: center; }
+  .tpgroup > .tof { display: none; }                 /* side by side above their child needs no words */
+  .tcouple { flex-direction: row; justify-content: center; align-items: flex-end; gap: 1.5rem; margin-left: 0; }
+  .tcouple > .tn { flex: 0 1 16rem; }
+  .tcouple > .tn.open { flex: 1 1 16rem; }
+  /* a parent whose own branch is open keeps close to their partner, under a wider row of their own parents */
+  .tcouple > .tn.open > .tcard { width: 16rem; max-width: 100%; }
+  .tcouple > .tn.open:first-child:not(:last-child) > .tcard { margin-left: auto; }
+}
+@container (max-width: 39.99rem) {
+  /* no room to open a branch beside its partner: that couple goes back on the rail */
+  .tpar.has-open { display: block; margin-bottom: 0.5rem; }
+  .tpar.has-open > .tpgroup > .tof { display: block; margin-left: 1.5rem; text-align: left; }
+  .tpar.has-open > .tpgroup > .tcouple { flex-direction: column; align-items: stretch; margin-left: 1.5rem; }
+  .tpar.has-open > .tpgroup > .tcouple > .tn { flex: none; }
+  .tpar.has-open > .tpgroup > .tcouple > .tn.open > .tcard { width: auto; max-width: 22rem; margin-left: 0; }
+}
+@container (min-width: 1rem) {
+  /* two sets of parents on record: one under the other, on the rail, at any width */
+  .tpar.multi { display: block; margin-bottom: 0.5rem; }
+  .tpar.multi > .tpgroup + .tpgroup { margin-top: 0.75rem; }
+  .tpar.multi > .tpgroup > .tlabel { display: block; margin-left: 1.5rem; text-align: left; }
+  .tpar.multi > .tpgroup > .tcouple { flex-direction: column; align-items: stretch; margin-left: 1.5rem; }
+  .tpar.multi > .tpgroup > .tcouple > .tn { flex: none; }
+  .tpar.multi > .tpgroup > .tcouple > .tn.open > .tcard { width: auto; max-width: 22rem; margin-left: 0; }
+}
+
+/* Partner and children under the centre (phone): one rail, everything a step in from it */
+.tmid > .is-partner { margin: 0.75rem 0 0 1.5rem; }
+.tdown { margin: 0.75rem 0 0 1.5rem; }
+.tsec + .tsec { margin-top: 1rem; }
+.tmore { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.75rem; }
+.tkids { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.tfam { margin: 0.5rem 0 0.25rem 1.5rem; }
+
+/* How two people are related: where the lines meet at the top, then down each side */
+.tchain { margin: 1rem 0; }
+.tapex { display: flex; justify-content: center; gap: 0.75rem; }
+.tapex > li { position: relative; flex: 0 1 16rem; min-width: 0; }
+.tapex > li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 0.75rem; margin-top: -0.22rem; border-top: 0.44rem double var(--navy); }
+.tlegs { position: relative; display: grid; grid-template-columns: minmax(0, 16rem); column-gap: 0.75rem; width: fit-content; max-width: 100%; margin: 0 auto; }
+.tlegs.two { grid-template-columns: repeat(2, minmax(0, 16rem)); margin-top: 1.1rem; }
+.tlegs.two::before { content: ""; position: absolute; top: 0; left: calc((100% - 0.75rem) / 4); right: calc((100% - 0.75rem) / 4); border-top: 2px solid var(--navy); }
+.tlegs.two::after { content: ""; position: absolute; left: 50%; top: -1.1rem; height: 1.1rem; margin-left: -1px; border-left: 2px solid var(--navy); }
+.tleg { list-style: none; margin: 0; padding: 0; }
+.tleg > li { position: relative; padding-top: 1.1rem; }
+.tleg > li::before { content: ""; position: absolute; left: 50%; top: 0; height: 1.1rem; margin-left: -1px; border-left: 2px solid var(--navy); }
+.tleg > li.twedded::before { margin-left: -0.22rem; border-left: 0.44rem double var(--navy); }
+.tchain > .tleg:first-child > li:first-child { padding-top: 0; }
+.tchain > .tleg:first-child > li:first-child::before { content: none; }
+.tchain > .tleg { max-width: 16rem; margin: 0 auto; }
+.tend > .tcard { box-shadow: 0 0 0 0.15rem var(--navy); }
+.tchain .tgo img { display: none; }          /* two columns on a phone: the room goes to the names */
+
+@media (min-width: 60em) {
+  #tree-stage { --tree-wide: 1; margin-top: 1.75rem; }
+  .tchain .tgo img { display: block; }
+  .tree-top { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); column-gap: 2rem; align-items: start; }
+  .tree-bar button, .tfams button, .tree-rel .tact button { font-size: 1.05rem; }
+
+  /* The centre. The person stands in the middle of the page, parents spread out above, partner to the right. */
+  .tmid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem) minmax(0, 1fr); align-items: end; }
+  .tfocus { width: 23rem; max-width: 100%; }
+  .is-partner > .tcard { width: 16rem; max-width: 100%; }
+  .is-partner > .twed { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .tmid:not(.pair) > .is-focus { display: contents; container-type: normal; }   /* its parents measure themselves against .tmid */
+  .tmid:not(.pair) > .is-focus > .tparlabel { grid-column: 1 / -1; grid-row: 1; text-align: center; }
+  /* parents side by side above their child need no heading to be seen */
+  .tmid:not(.pair) > .is-focus:not(.pmulti) > .tparlabel,
+  .tmid.pair > .tn:not(.pmulti):not(.popen) > .tparlabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .tmid:not(.pair) > .is-focus > .tpar { grid-column: 1 / -1; grid-row: 2; }
+  .tmid:not(.pair) > .is-focus > .tfocus { grid-column: 2; grid-row: 4; }
+  .tmid:not(.pair) > .is-focus.pmulti > .tparlabel, .tmid:not(.pair) > .is-focus > .tpar.multi { grid-column: 2; text-align: left; }
+  .tmid:not(.pair) > .is-partner { grid-column: 3; grid-row: 3 / span 2; margin: 0; padding-left: clamp(2.5rem, calc(100% - 16rem), 9rem); }
+
+  /* With the partner's parents open as well: two halves, each of the pair under their own parents */
+  .tmid.pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 9rem; }
+  .tmid.pair > .tn { display: flex; flex-direction: column; margin: 0; }
+  .tmid.pair > .is-focus { align-items: flex-end; }
+  .tmid.pair > .is-partner { align-items: flex-start; }
+  .tmid.pair > .is-partner.open:not(.pmulti):not(.popen) { align-items: center; }
+  .tmid.pair > .tn > .tpar, .tmid.pair > .tn > .tparlabel { align-self: stretch; text-align: center; }
+  .tmid.pair > .tn > .tpar.multi, .tmid.pair > .tn > .tpar.has-open,
+  .tmid.pair > .tn.pmulti > .tparlabel, .tmid.pair > .tn.popen > .tparlabel { align-self: auto; width: 23rem; max-width: 100%; text-align: left; }
+
+  /* Children in rows under a bar */
+  .tdown { margin: 2.4rem 0 0; padding: 0 1.75rem; }
+  .tdown:not(.several) > .tsec.lead > .tkidlabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .tsec + .tsec { margin-top: 1.5rem; }
+  .tkids { grid-template-columns: repeat(auto-fit, minmax(12rem, 14rem)); justify-content: center; gap: 1.9rem 0.75rem; }
+  .tkids { max-width: calc(var(--n, 99) * 14.75rem - 0.75rem); margin-left: auto; margin-right: auto; }
+  .tsec:not(.lead) > .tkids, .tdown.several .tkids, .tfam .tkids { justify-content: start; max-width: none; margin-left: 0; margin-right: 0; }
+  .tlabel + .tkids { margin-top: 1.2rem; }
+  .tkids > .dnode.open { grid-column: 1 / -1; }
+  .tkids > .dnode.open > .tcard, .tmore .tcard { max-width: 15rem; }
+  .tsec > .tnote { margin: 0.6rem 0 0; }
+  .tdown:not(.several) > .tsec.lead > .tnote { text-align: center; }
+  .tfam { margin: 0.9rem 0 0.5rem 1.5rem; }
+  .tghosts { margin: 1.5rem 0 0; text-align: center; }
+  .tnone { text-align: center; }
+}
